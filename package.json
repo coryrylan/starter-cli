@@ -22,21 +22,20 @@
       ]
     },
     "format": {
-      "command": "prettier --config=prettier.config.js --check --cache .",
+      "command": "oxfmt --check",
       "files": [
-        "projects/**/*.ts",
-        "projects/**/*.json",
-        "projects/**/*.md",
-        "*.md",
+        "**/*.{js,cjs,mjs,ts,mts,cts,json,md,yml,yaml,css,html,toml}",
+        ".github/**/*.{json,md,yml,yaml}",
+        "pnpm-lock.yaml",
+        "!**/node_modules/**",
+        "!**/dist/**",
         "!**/.wireit/**",
-        "!**/dist/**"
+        "!**/.coverage/**"
       ],
-      "output": [
-        "node_modules/.cache/prettier/**"
-      ]
+      "output": []
     },
     "format:fix": {
-      "command": "prettier --config=prettier.config.js --write ."
+      "command": "oxfmt"
     },
     "lint:knip": {
       "command": "knip --no-progress",
@@ -66,9 +65,13 @@
       "command": "cd projects/cli && HUSKY=0 pnpm exec semantic-release"
     }
   },
+  "lint-staged": {
+    "*": "oxfmt --no-error-on-unmatched-pattern"
+  },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
+    "@coryrylan/tools": "1.7.1",
     "@nvidia-elements/code": "2.5.4",
     "@nvidia-elements/core": "2.34.0",
     "@nvidia-elements/styles": "2.2.1",
@@ -82,7 +85,8 @@
     "conventional-changelog-conventionalcommits": "10.4.3",
     "husky": "9.1.7",
     "knip": "6.58.0",
-    "prettier": "3.10.3",
+    "lint-staged": "17.7.0",
+    "oxfmt": "0.84.0",
     "semantic-release": "26.0.3",
     "wireit": "0.15.0"
   }

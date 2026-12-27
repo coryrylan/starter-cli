@@ -11,7 +11,7 @@ pnpm workspaces monorepo. Packages live under `projects/`.
 
 ## Tooling split
 
-- **Root**: prettier, commitlint, husky, semantic-release config, [knip](https://knip.dev) (monorepo-aware via `knip.config.js` `workspaces`), monorepo orchestration via wireit. Catalog dev deps shared via `pnpm-workspace.yaml`.
+- **Root**: Oxfmt with `@coryrylan/tools/oxfmt`, commitlint, husky, semantic-release config, [knip](https://knip.dev) (monorepo-aware via `knip.config.js` `workspaces`), monorepo orchestration via wireit. Catalog dev deps shared via `pnpm-workspace.yaml`.
 - **Per-package**: ESLint, TypeScript, bunfig, source code, build outputs, install scripts. Each package has its own wireit graph.
 - `mise.toml`: Toolchain versions for Node.js, pnpm, and Bun.
 
@@ -20,8 +20,8 @@ pnpm workspaces monorepo. Packages live under `projects/`.
 ```bash
 mise exec -- pnpm install          # install deps for all workspaces
 mise exec -- pnpm run ci           # format + static checks + per-package ci
-mise exec -- pnpm run format       # prettier check across all packages
-mise exec -- pnpm run format:fix   # prettier write
+mise exec -- pnpm run format       # check formatting with Oxfmt
+mise exec -- pnpm run format:fix   # format files with Oxfmt
 mise exec -- pnpm run lint:knip    # knip across all workspaces (unused files / deps / exports)
 mise exec -- pnpm run release      # semantic-release per package (CI only)
 ```

@@ -26,7 +26,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/coryrylan/cli-starter.git"
+    "url": "git+https://github.com/coryrylan/starter-cli.git"
   },
   "keywords": [
     "mcp",
@@ -35,9 +35,9 @@
   "author": "Cory Rylan",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/coryrylan/cli-starter/issues"
+    "url": "https://github.com/coryrylan/starter-cli/issues"
   },
-  "homepage": "https://github.com/coryrylan/cli-starter#readme",
+  "homepage": "https://github.com/coryrylan/starter-cli#readme",
   "scripts": {
     "start": "wireit",
     "ci": "wireit",

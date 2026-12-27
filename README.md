@@ -17,8 +17,8 @@ This repository is a pnpm workspaces monorepo for the `cli-starter` package and 
 mise install          # install pinned Node.js, pnpm, and Bun versions
 pnpm install --frozen-lockfile
 pnpm run ci           # format + static analysis + package CI
-pnpm run format       # prettier check across the monorepo
-pnpm run format:fix   # prettier write
+pnpm run format       # check formatting with Oxfmt
+pnpm run format:fix   # format files with Oxfmt
 ```
 
 See per-package `README.md` files for package-specific commands and details.

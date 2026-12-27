@@ -1,7 +1,0 @@
-node_modules
-projects/**/dist
-projects/**/.wireit
-projects/**/.coverage
-projects/**/CHANGELOG.md
-pnpm-lock.yaml
-*.bun-build
