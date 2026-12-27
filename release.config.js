@@ -45,7 +45,7 @@ export default {
     [
       '@semantic-release/exec',
       {
-        prepareCmd: 'bun pm pkg set version=${nextRelease.version} && bun pm pack',
+        prepareCmd: 'pnpm pkg set version=${nextRelease.version} && pnpm pack',
         publishCmd: `npm publish ./*.tgz --provenance --registry=https://registry.npmjs.org ${DRY_RUN ? '--dry-run' : ''} --access=public`
       }
     ],

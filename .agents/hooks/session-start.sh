@@ -1,3 +1,3 @@
 #!/usr/bin/env bash
 set -e
-bun i --frozen-lockfile && bun run ci
+pnpm install --frozen-lockfile && pnpm run ci

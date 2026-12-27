@@ -1,0 +1,11 @@
+packages:
+  - 'projects/*'
+
+catalog:
+  '@eslint/js': 10.0.1
+  '@types/bun': 1.5.0
+  eslint: 10.17.0
+  typescript: 6.0.3
+  typescript-eslint: 8.77.0
+
+minimumReleaseAge: 1440

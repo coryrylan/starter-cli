@@ -11,29 +11,29 @@ Minimal starter kit for building CLI applications with Bun and TypeScript. Bun r
 - **Entry**: `src/index.ts` (shebang `#!/usr/bin/env bun`) → imports `src/cli.ts`, which defines commands via Yargs
 - **Package name**: `cli-starter`. **Example command and binary prefix**: `mycli`. Release tags retain the package name.
 - **Module system**: ES modules (`type: "module"`). Relative imports use `.js` extensions even for `.ts` sources (standard ESM/TS convention).
-- **Task runner**: [Wireit](https://github.com/google/wireit) wraps every npm script for dependency tracking and caching — always invoke via `bun run <script>`, not directly.
-- **Lint**: ESLint runs per-package (`bun run lint`). [Knip](https://knip.dev) is configured at the monorepo root (`knip.config.js`) and runs across all workspaces via `bun run lint:knip` from the repo root.
+- **Task runner**: [Wireit](https://github.com/google/wireit) wraps every npm script for dependency tracking and caching — always invoke via `pnpm run <script>`, not directly.
+- **Lint**: ESLint runs per-package (`pnpm run lint`). [Knip](https://knip.dev) is configured at the monorepo root (`knip.config.js`) and runs across all workspaces via `pnpm run lint:knip` from the repo root.
 
 ## Common Commands
 
-Run from `projects/cli/` (or via `bun --filter cli-starter run <script>` from the repo root):
+Run from `projects/cli/` (or via `pnpm --filter cli-starter run <script>` from the repo root):
 
 ```bash
-bun install                  # Install deps (resolves at workspace root)
-bun start                    # Run the CLI (via wireit: `bun src/index.ts`)
+pnpm install                  # Install deps (resolves at workspace root)
+pnpm run start                    # Run the CLI (via wireit: `bun src/index.ts`)
 bun src/index.ts <args>      # Run CLI directly with args
-bun run lint                 # ESLint (typescript-eslint strictTypeChecked) for this package
-bun run typecheck            # Typecheck source and tests without emitting files
-bun run test                 # Run source tests
-bun run test:coverage        # Run source tests with enforced coverage thresholds
-bun run lint:package         # Build and validate package entrypoints with publint
+pnpm run lint                 # ESLint (typescript-eslint strictTypeChecked) for this package
+pnpm run typecheck            # Typecheck source and tests without emitting files
+pnpm run test                 # Run source tests
+pnpm run test:coverage        # Run source tests with enforced coverage thresholds
+pnpm run lint:package         # Build and validate package entrypoints with publint
 bun test src/capitalize.test.ts   # Run a single test file (bypass wireit)
 bun test -t "pattern"        # Run tests matching a name pattern
-bun run build                # Full build (ESM + .d.ts + 5 platform binaries)
-bun run ci                   # lint + typecheck + build + source, artifact, and package checks
-bun run ci:nocache           # Clean dist/ then run ci (useful when debugging cache issues)
-bun run install:local        # Build + install binary to ~/.local/bin/mycli
-bun run uninstall:local      # Remove ~/.local/bin/mycli
+pnpm run build                # Full build (ESM + .d.ts + 5 platform binaries)
+pnpm run ci                   # lint + typecheck + build + source, artifact, and package checks
+pnpm run ci:nocache           # Clean dist/ then run ci (useful when debugging cache issues)
+pnpm run install:local        # Build + install binary to ~/.local/bin/mycli
+pnpm run uninstall:local      # Remove ~/.local/bin/mycli
 ```
 
 ### Coverage thresholds (bunfig.toml)

@@ -5,7 +5,7 @@ Static documentation site for `cli-starter`. Currently a single hand-written HTM
 ## Local preview
 
 ```bash
-bunx serve projects/docs/src
+pnpm dlx serve projects/docs/src
 ```
 
 Or open `projects/docs/src/index.html` directly in a browser.

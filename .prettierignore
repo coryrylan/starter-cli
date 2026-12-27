@@ -3,5 +3,5 @@ projects/**/dist
 projects/**/.wireit
 projects/**/.coverage
 projects/**/CHANGELOG.md
-bun.lock
+pnpm-lock.yaml
 *.bun-build

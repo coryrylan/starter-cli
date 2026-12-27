@@ -2,35 +2,35 @@
 
 ![CI Build](https://github.com/coryrylan/cli-starter/actions/workflows/pull-request.yml/badge.svg)
 
-Build cross-platform CLI applications with Bun and TypeScript. `bun run build` compiles standalone binaries for macOS, Linux, and Windows with the runtime included. Users can run those binaries without installing Bun or Node.js.
+Build cross-platform CLI applications with Bun and TypeScript. `pnpm run build` compiles standalone binaries for macOS, Linux, and Windows with the runtime included. Users can run those binaries without installing Bun or Node.js.
 
 ## Install
 
 The npm package is not published yet. Until the first release, clone the repository and run it from source with Bun:
 
 ```bash
-bun install
-bun --filter cli-starter run start
+pnpm install
+pnpm --filter cli-starter run start
 ```
 
-After publication, install the package with Bun (`bun add -g cli-starter`) or npm (`npm install -g cli-starter`). The npm-installed `mycli` command requires Bun on your PATH. To run without a runtime, download a standalone binary from [GitHub Releases](https://github.com/coryrylan/cli-starter/releases) or run `bun --filter cli-starter run install:local` from a clone (Bun is needed to build it, not to run it).
+After publication, install the package with Bun (`bun add -g cli-starter`) or npm (`npm install -g cli-starter`). The npm-installed `mycli` command requires Bun on your PATH. To run without a runtime, download a standalone binary from [GitHub Releases](https://github.com/coryrylan/cli-starter/releases) or run `pnpm --filter cli-starter run install:local` from a clone (Bun is needed to build it, not to run it).
 
 ## Commands
 
-| Command                   | Description                                                     |
-| ------------------------- | --------------------------------------------------------------- |
-| `bun start`               | Run the CLI via Bun                                             |
-| `bun run build`           | Build ESM bundle, type declarations, and platform binaries      |
-| `bun run test`            | Run tests (no coverage)                                         |
-| `bun run test:coverage`   | Run tests with coverage; enforces thresholds from `bunfig.toml` |
-| `bun run typecheck`       | Typecheck source and tests                                      |
-| `bun run lint`            | Lint with type-checked ESLint rules                             |
-| `bun run lint:package`    | Validate built package entrypoints with publint                 |
-| `bun run ci`              | Run lint, typecheck, build, tests, and package checks           |
-| `bun run install:local`   | Build and install binary to `~/.local/bin`                      |
-| `bun run uninstall:local` | Remove locally installed binary                                 |
+| Command                    | Description                                                     |
+| -------------------------- | --------------------------------------------------------------- |
+| `pnpm run start`           | Run the CLI via Bun                                             |
+| `pnpm run build`           | Build ESM bundle, type declarations, and platform binaries      |
+| `pnpm run test`            | Run tests (no coverage)                                         |
+| `pnpm run test:coverage`   | Run tests with coverage; enforces thresholds from `bunfig.toml` |
+| `pnpm run typecheck`       | Typecheck source and tests                                      |
+| `pnpm run lint`            | Lint with type-checked ESLint rules                             |
+| `pnpm run lint:package`    | Validate built package entrypoints with publint                 |
+| `pnpm run ci`              | Run lint, typecheck, build, tests, and package checks           |
+| `pnpm run install:local`   | Build and install binary to `~/.local/bin`                      |
+| `pnpm run uninstall:local` | Remove locally installed binary                                 |
 
-> Knip and dependency version checks run at the monorepo root. Run `bun run lint:knip`.
+> Knip and dependency version checks run at the monorepo root. Run `pnpm run lint:knip`.
 
 The coverage percentage measures imported logic modules. Command contract and artifact tests cover the CLI as a subprocess.
 
